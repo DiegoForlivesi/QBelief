@@ -1381,7 +1381,7 @@ void DecoderSimulation::OSDGenX(void) {
                     finalHammingWeight = weight;
                     m_finalErrorGenX = m_estGenX; // Store the best error vector found
                 }
-            } while (std::prev_permutation(m_bitmaskGenX.begin(), m_bitmaskGenX.begin() + m_lambdaOSD));// iterate over all combinations of two possible errors in et over lampda qubits
+            } while (std::prev_permutation(m_bitmaskGenX.begin(), m_bitmaskGenX.begin() + std::min(m_lambdaOSD, m_nCode - m_rankGenX)));// iterate over all combinations of two possible errors in et over lampda qubits
         }
     }
 
@@ -1501,7 +1501,7 @@ void DecoderSimulation::OSDGenZ(void) {
                     finalHammingWeight = weight;
                     m_finalErrorGenZ = m_estGenZ;
                 }
-            } while (std::prev_permutation(m_bitmaskGenZ.begin(), m_bitmaskGenZ.begin() + m_lambdaOSD));    // iterate over all combinations of two possible errors in et over lampda qubits
+            } while (std::prev_permutation(m_bitmaskGenZ.begin(), m_bitmaskGenZ.begin() + std::min(m_lambdaOSD, m_nCode - m_rankGenZ)));    // iterate over all combinations of two possible errors in et over lampda qubits
         }
     }
 
